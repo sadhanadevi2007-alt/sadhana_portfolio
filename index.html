@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sadhanadevi B – AI & Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #161d2e;
+    --border: #1e2d45;
+    --accent: #4fffb0;
+    --accent2: #7b61ff;
+    --accent3: #ff6b6b;
+    --text: #e8f0fe;
+    --muted: #7c8fa8;
+    --display: 'Space Mono', monospace;
+    --body: 'Space Grotesk', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(79,255,176,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,255,176,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(79,255,176,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    pointer-events: none;
+  }
+  .hero-content {
+    max-width: 860px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.8rem;
+    text-transform: uppercase;
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-role {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: #9eb3cc;
+    max-width: 580px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0e1a;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.8rem;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.8rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: rgba(79,255,176,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; justify-content: center;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--display);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: #9eb3cc;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1.02rem;
+  }
+  .about-cgpa {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .about-cgpa-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .edu-card h4 {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .edu-card p { font-size: 0.88rem; color: var(--muted); }
+  .edu-card .badge {
+    display: inline-block;
+    font-family: var(--display);
+    font-size: 0.7rem;
+    background: rgba(79,255,176,0.12);
+    color: var(--accent);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+  .skill-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .skill-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-icon { font-size: 1.2rem; flex-shrink: 0; }
+  .skill-name { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-3px); }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .project-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .project-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), var(--accent3)); }
+  .project-card:nth-child(3)::before { background: linear-gradient(90deg, var(--accent3), var(--accent)); }
+  .project-number {
+    font-family: var(--display);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+  .project-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: #7c8fa8;
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-size: 0.72rem;
+    font-family: var(--display);
+    background: rgba(123,97,255,0.15);
+    color: #a08fff;
+    padding: 0.2rem 0.55rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .project-highlights { margin: 0.75rem 0 1rem; padding-left: 1rem; }
+  .project-highlights li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+    list-style: none;
+    position: relative;
+    padding-left: 0.8rem;
+  }
+  .project-highlights li::before {
+    content: '→';
+    position: absolute; left: -0.2rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--surface); }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .exp-icon {
+    width: 52px; height: 52px;
+    background: rgba(79,255,176,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .exp-role { font-weight: 700; font-size: 1.1rem; color: #fff; margin-bottom: 0.25rem; }
+  .exp-company { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.75rem; font-weight: 500; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem 1.2rem;
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent2); }
+  .cert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .cert-name { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+  .cert-type { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--surface); }
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .achieve-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .achieve-icon { font-size: 1.4rem; }
+
+  /* CONTACT */
+  .contact-wrapper {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .contact-wrapper p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1.4rem;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); background: rgba(79,255,176,0.05); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--display);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 700px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  /* Animate on scroll – pure CSS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+
+  /* Terminal cursor blink on hero */
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .cursor { animation: blink 1s step-start infinite; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SADHANADEVI_B.AI</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-tag">AI &amp; Data Science Portfolio</div>
+    <h1 class="hero-name">Sadhanadevi<br/><span>B.</span></h1>
+    <p class="hero-role">B.Tech Student · Machine Learning · Data Analytics · AI<span class="cursor">_</span></p>
+    <p class="hero-desc">
+      Building intelligent, data-driven solutions that bridge the gap between raw data and meaningful insight. Based in Cuddalore, Tamil Nadu.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">8.0</span><span class="stat-label">CGPA / 10</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">ML Projects</span></div>
+      <div class="stat"><span class="stat-num">4</span><span class="stat-label">Certifications</span></div>
+      <div class="stat"><span class="stat-num">2028</span><span class="stat-label">Expected Grad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm Sadhanadevi B, a first-year B.Tech student in Artificial Intelligence and Data Science at Krishnasamy College of Engineering and Technology. I'm passionate about using machine learning and analytics to solve real-world problems.
+        </p>
+        <p>
+          I enjoy working across the full data pipeline — from raw preprocessing to deploying predictive models and building clear visualisations that tell a story.
+        </p>
+        <p>
+          Outside academics, I actively participate in hackathons, coding competitions, and technical workshops to continuously sharpen my skills.
+        </p>
+        <div style="margin-top:1.5rem">
+          <span class="about-cgpa">8.0</span><span style="font-family:var(--display);font-size:1.2rem;color:var(--muted)">/10</span>
+          <div class="about-cgpa-label">Current CGPA</div>
+        </div>
+      </div>
+      <div>
+        <div class="edu-card">
+          <h4>Krishnasamy College of Engineering &amp; Technology</h4>
+          <p>B.Tech — Artificial Intelligence and Data Science</p>
+          <p style="margin-top:0.3rem;color:var(--accent2);font-size:0.82rem">2024 – 2028</p>
+          <span class="badge">CGPA: 8.0 / 10</span>
+        </div>
+        <div class="edu-card">
+          <h4>Govt. Model Girls HSS, Bhuvanagiri</h4>
+          <p>Higher Secondary (12th Grade)</p>
+          <span class="badge">80%</span>
+        </div>
+        <div class="edu-card">
+          <h4>Government High School</h4>
+          <p>SSLC (10th Grade)</p>
+          <span class="badge">75%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-eyebrow">What I Work With</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="skill-icon">🐍</span><span class="skill-name">Python</span></div>
+      <div class="skill-chip"><span class="skill-icon">🗄️</span><span class="skill-name">SQL</span></div>
+      <div class="skill-chip"><span class="skill-icon">🐼</span><span class="skill-name">Pandas</span></div>
+      <div class="skill-chip"><span class="skill-icon">🔢</span><span class="skill-name">NumPy</span></div>
+      <div class="skill-chip"><span class="skill-icon">📊</span><span class="skill-name">Statistics</span></div>
+      <div class="skill-chip"><span class="skill-icon">📈</span><span class="skill-name">Data Viz</span></div>
+      <div class="skill-chip"><span class="skill-icon">🤖</span><span class="skill-name">Machine Learning</span></div>
+      <div class="skill-chip"><span class="skill-icon">🧠</span><span class="skill-name">Artificial Intelligence</span></div>
+      <div class="skill-chip"><span class="skill-icon">⚙️</span><span class="skill-name">Scikit-learn</span></div>
+      <div class="skill-chip"><span class="skill-icon">📊</span><span class="skill-name">Power BI</span></div>
+      <div class="skill-chip"><span class="skill-icon">📗</span><span class="skill-name">Microsoft Excel</span></div>
+      <div class="skill-chip"><span class="skill-icon">🧩</span><span class="skill-name">Problem Solving</span></div>
+      <div class="skill-chip"><span class="skill-icon">🤝</span><span class="skill-name">Teamwork</span></div>
+      <div class="skill-chip"><span class="skill-icon">💬</span><span class="skill-name">Communication</span></div>
+      <div class="skill-chip"><span class="skill-icon">🏆</span><span class="skill-name">Leadership</span></div>
+      <div class="skill-chip"><span class="skill-icon">⏱️</span><span class="skill-name">Time Management</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-eyebrow">What I've Built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-number">PROJECT 01</div>
+        <div class="project-title">Student Performance Prediction</div>
+        <p class="project-desc">A predictive model that analyses academic performance using ML algorithms to identify patterns and forecast student outcomes early.</p>
+        <ul class="project-highlights">
+          <li>Data preprocessing &amp; cleaning pipeline</li>
+          <li>Multi-algorithm model training &amp; comparison</li>
+          <li>Result visualisation dashboards</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Pandas</span>
+          <span class="project-tag">NumPy</span>
+          <span class="project-tag">Scikit-learn</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-number">PROJECT 02</div>
+        <div class="project-title">Customer Segmentation via K-Means</div>
+        <p class="project-desc">Clustering system that groups customers by purchasing behaviour to surface actionable business insights and targeted strategies.</p>
+        <ul class="project-highlights">
+          <li>K-Means clustering implementation</li>
+          <li>Purchasing pattern analysis</li>
+          <li>Business insights generation</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Python</span>
+          <span class="project-tag">K-Means</span>
+          <span class="project-tag">Machine Learning</span>
+        </div>
+      </div>
+      <div class="project-card" style="grid-column: 1 / -1; max-width: 480px;">
+        <div class="project-number">PROJECT 03</div>
+        <div class="project-title">Sales Forecasting System</div>
+        <p class="project-desc">A forecasting system using historical sales data to predict future trends, complete with interactive Power BI dashboards for stakeholder reporting.</p>
+        <ul class="project-highlights">
+          <li>Sales trend prediction model</li>
+          <li>Interactive Power BI dashboard</li>
+          <li>Data visualisation pipeline</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Power BI</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Data Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-eyebrow">Where I've Worked</p>
+    <h2 class="section-title">Experience</h2>
+    <div class="exp-card">
+      <div class="exp-icon">🤖</div>
+      <div>
+        <div class="exp-role">AI &amp; Data Science Intern</div>
+        <div class="exp-company">Internship · AI / ML Domain</div>
+        <ul class="exp-bullets">
+          <li>Data preprocessing and cleaning for ML-ready datasets</li>
+          <li>Machine learning model development and evaluation</li>
+          <li>Data analysis and visualisation for actionable reporting</li>
+          <li>Prepared comprehensive technical reports on model outcomes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-eyebrow">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <span class="cert-icon">🐍</span>
+        <div>
+          <div class="cert-name">Python for Data Science</div>
+          <div class="cert-type">Certification</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">🤖</span>
+        <div>
+          <div class="cert-name">Machine Learning Fundamentals</div>
+          <div class="cert-type">Certification</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">🧠</span>
+        <div>
+          <div class="cert-name">Artificial Intelligence Basics</div>
+          <div class="cert-type">Certification</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <span class="cert-icon">📊</span>
+        <div>
+          <div class="cert-name">Data Analytics Certification</div>
+          <div class="cert-type">Certification</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <p class="section-eyebrow">Highlights</p>
+    <h2 class="section-title">Achievements</h2>
+    <div class="achieve-grid">
+      <div class="achieve-card"><span class="achieve-icon">🛠️</span>Technical Workshops Participant</div>
+      <div class="achieve-card"><span class="achieve-icon">💡</span>Hackathon Participant</div>
+      <div class="achieve-card"><span class="achieve-icon">📚</span>Online AI &amp; Data Science Courses</div>
+      <div class="achieve-card"><span class="achieve-icon">💻</span>Active Coding Competition Participant</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Let's Connect</p>
+    <h2 class="section-title" style="text-align:center">Get In Touch</h2>
+    <div class="contact-wrapper">
+      <p>I'm open to internships, collaborations, and interesting AI/ML projects. Whether you have an opportunity or just want to talk data science — reach out!</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:bsadhanadevi2007@gmail.com">
+          <span>✉️</span> bsadhanadevi2007@gmail.com
+        </a>
+        <a class="contact-link" href="tel:+919943757016">
+          <span>📞</span> +91 9943757016
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/sadhana" target="_blank" rel="noopener">
+          <span>🔗</span> linkedin.com/in/sadhana
+        </a>
+        <a class="contact-link" href="#">
+          <span>📍</span> Cuddalore, Tamil Nadu
+        </a>
+      </div>
+      <a class="btn-primary" href="mailto:bsadhanadevi2007@gmail.com">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2024 Sadhanadevi B · Built with passion for AI &amp; Data Science
+</footer>
+
+</body>
+</html>
